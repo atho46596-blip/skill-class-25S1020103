@@ -7,28 +7,14 @@ lop = [
 ]
 
 
-def chuyen_lop(ma_sv, lop_cu, lop_moi):
-    if lop_cu == lop_moi:
-        return False
-
-    obj_cu = None
-    obj_moi = None
+def dang_ky(ma_lop, ma_sv):
     for item in lop:
-        if item["ma"] == lop_cu:
-            obj_cu = item
-        elif item["ma"] == lop_moi:
-            obj_moi = item
-
-    if obj_cu is None or obj_moi is None:
-        return False
-    if ma_sv not in obj_cu["ds_sv"]:
-        return False
-    if len(obj_moi["ds_sv"]) >= obj_moi["si_so"] or ma_sv in obj_moi["ds_sv"]:
-        return False
-
-    obj_cu["ds_sv"].remove(ma_sv)
-    obj_moi["ds_sv"].append(ma_sv)
-    return True
+        if item["ma"] == ma_lop:
+            if len(item["ds_sv"]) >= item["si_so"] or ma_sv in item["ds_sv"]:
+                return False
+            item["ds_sv"].append(ma_sv)
+            return True
+    return False
 
 
 def xem_lop():
