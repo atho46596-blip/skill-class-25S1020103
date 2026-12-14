@@ -28,4 +28,4 @@ def test_xem_lop():
 
 if __name__ == "__main__":
     test_dang_ky()
-    test_xem_lop()
+    test_xem_lop() 
